@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37906.3 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GreenLandApi", "GreenLandApi\GreenLandApi.csproj", "{0DF53857-D6AF-4E80-809A-1E127AEB3DC0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0DF53857-D6AF-4E80-809A-1E127AEB3DC0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0DF53857-D6AF-4E80-809A-1E127AEB3DC0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0DF53857-D6AF-4E80-809A-1E127AEB3DC0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0DF53857-D6AF-4E80-809A-1E127AEB3DC0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BDBB6CF5-15E8-48E8-836B-99C54EFDA585}
+	EndGlobalSection
+EndGlobal
