@@ -1,9 +1,15 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37906.3 d17.14
+VisualStudioVersion = 17.14.37906.3
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GreenLandApi", "GreenLandApi\GreenLandApi.csproj", "{0DF53857-D6AF-4E80-809A-1E127AEB3DC0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GreenLandApi.Application", "GreenLandApi.Application\GreenLandApi.Application.csproj", "{53F134FC-4A89-4177-80C4-D7024BFCBCEF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GreenLandApi.Domain", "GreenLandApi.Domain\GreenLandApi.Domain.csproj", "{BE8C214C-519C-4E62-95A5-851B44D56721}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GreenLandApi.Infrastructure", "GreenLandApi.Infrastructure\GreenLandApi.Infrastructure.csproj", "{142955C3-BB2E-4DDC-B609-EA9F34BBDE2A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +21,18 @@ Global
 		{0DF53857-D6AF-4E80-809A-1E127AEB3DC0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0DF53857-D6AF-4E80-809A-1E127AEB3DC0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0DF53857-D6AF-4E80-809A-1E127AEB3DC0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{53F134FC-4A89-4177-80C4-D7024BFCBCEF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{53F134FC-4A89-4177-80C4-D7024BFCBCEF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{53F134FC-4A89-4177-80C4-D7024BFCBCEF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{53F134FC-4A89-4177-80C4-D7024BFCBCEF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BE8C214C-519C-4E62-95A5-851B44D56721}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BE8C214C-519C-4E62-95A5-851B44D56721}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BE8C214C-519C-4E62-95A5-851B44D56721}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BE8C214C-519C-4E62-95A5-851B44D56721}.Release|Any CPU.Build.0 = Release|Any CPU
+		{142955C3-BB2E-4DDC-B609-EA9F34BBDE2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{142955C3-BB2E-4DDC-B609-EA9F34BBDE2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{142955C3-BB2E-4DDC-B609-EA9F34BBDE2A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{142955C3-BB2E-4DDC-B609-EA9F34BBDE2A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
