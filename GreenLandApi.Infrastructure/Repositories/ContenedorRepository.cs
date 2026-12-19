@@ -1,12 +1,13 @@
-﻿using System;
+﻿using GreenLandApi.Domain.Entities;
+using GreenLandApi.Domain.Interfaces.Repositories;
+using GreenLandApi.Infrastructure.Context;
+using Microsoft.EntityFrameworkCore;
+using Polly;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using GreenLandApi.Domain.Entities;
-using GreenLandApi.Domain.Interfaces.Repositories;
-using GreenLandApi.Infrastructure.Context;
-using Microsoft.EntityFrameworkCore;
 
 namespace GreenLandApi.Infrastructure.Repositories
 {
@@ -14,54 +15,79 @@ namespace GreenLandApi.Infrastructure.Repositories
     {
         private readonly GreenLandDbContext _context;
 
-        public ContenedorRepository(GreenLandDbContext context)
+        private readonly ResiliencePipeline _pipeline;
+
+        public ContenedorRepository(GreenLandDbContext context, ResiliencePipeline pipeline)
         {
             _context = context;
+            _pipeline = pipeline;
         }
 
         public async Task<IEnumerable<Contenedor>> GetAllAsync()
         {
-            return await _context.Contenedores
-                .AsNoTracking()
-                .ToListAsync();
+            return await _pipeline.ExecuteAsync(
+                async cancellationToken => await _context.Contenedores.AsNoTracking().ToListAsync(cancellationToken)
+            );
         }
 
         public async Task<Contenedor?> GetByIdAsync(int id)
         {
-            return await _context.Contenedores
-                .AsNoTracking()
-                .FirstOrDefaultAsync(c => c.Id == id);
+            return await _pipeline.ExecuteAsync(
+                async cancellationToken => await _context.Contenedores.AsNoTracking().FirstOrDefaultAsync(c => c.Id == id,cancellationToken)
+            );
         }
 
         public async Task<Contenedor> CreateAsync(Contenedor contenedor)
         {
-            await _context.Contenedores.AddAsync(contenedor);
-            await _context.SaveChangesAsync();
+            return await _pipeline.ExecuteAsync(
+                async cancellationToken =>
+                {
+                    await _context.Contenedores.AddAsync(
+                        contenedor,
+                        cancellationToken
+                    );
 
-            return contenedor;
+                    await _context.SaveChangesAsync(cancellationToken);
+
+                    return contenedor;
+                }
+            );
         }
 
         public async Task UpdateAsync(Contenedor contenedor)
         {
-            _context.Contenedores.Update(contenedor);
-            await _context.SaveChangesAsync();
+            await _pipeline.ExecuteAsync(
+                async cancellationToken =>
+                {
+                    _context.Contenedores.Update(contenedor);
+
+                    await _context.SaveChangesAsync(cancellationToken);
+                }
+            );
         }
 
         public async Task DeleteAsync(int id)
         {
-            var contenedor = await _context.Contenedores
-                .FirstOrDefaultAsync(c => c.Id == id);
+            await _pipeline.ExecuteAsync(
+                async cancellationToken =>
+                {
+                    var contenedor = await _context.Contenedores.FirstOrDefaultAsync(c => c.Id == id,cancellationToken);
 
-            if (contenedor is null)
-                return;
+                    if (contenedor is not null)
+                    {
+                        _context.Contenedores.Remove(contenedor);
 
-            _context.Contenedores.Remove(contenedor);
-            await _context.SaveChangesAsync();
+                        await _context.SaveChangesAsync(cancellationToken);
+                    }
+                }
+            );
         }
 
         public async Task<bool> ExistsAsync(int id)
         {
-            return await _context.Contenedores.AnyAsync(c => c.Id == id);
+            return await _pipeline.ExecuteAsync(
+                async cancellationToken => await _context.Contenedores.AnyAsync(c => c.Id == id,cancellationToken)
+            );
         }
     }
 }
