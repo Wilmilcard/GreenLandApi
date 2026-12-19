@@ -19,6 +19,8 @@ namespace GreenLandApi.Controllers
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
+            //throw new Exception("Error de prueba del middleware");
+
             var result = await _service.GetAllAsync();
             return Ok(result);
         }
